@@ -1,0 +1,15 @@
+{
+  "data": {
+    "title": "Let's do %cardsPerGame% words a day!",
+    "description": "Can you find the French translation before the card turns over? Don't worry if you get it wrong — we're here to learn together!"
+  },
+  "game": {
+    "cardsPerGame": 10,
+    "revealAfterSeconds": 8
+  },
+  "integration": {
+    "requires": [
+      "vocabularytrainerApi"
+    ]
+  }
+}
