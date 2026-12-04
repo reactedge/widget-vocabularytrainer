@@ -1,9 +1,12 @@
+import { VOCABULARY_LEVELS, type VocabularyLevel } from '../../types/vocabularyLevel.ts';
+
 type Props = {
     title: string;
-    description: string;
+    description: string | undefined;
+    level: VocabularyLevel;
 };
 
-export function LoadingState({ title, description }: Props) {
+export function LoadingState({ title, description, level }: Props) {
     return (
         <section
             aria-live="polite"
@@ -11,9 +14,9 @@ export function LoadingState({ title, description }: Props) {
         >
             <header className="vocabularytrainer-loading__header">
                 <h2>{title}</h2>
-                <p>{description}</p>
+                {description && <p>{description}</p>}
             </header>
-            <p className="vocabularytrainer-loading__message">Loading words…</p>
+            <p className="vocabularytrainer-loading__message">Loading {VOCABULARY_LEVELS[level]} words…</p>
         </section>
     );
 }

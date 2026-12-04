@@ -11,6 +11,7 @@ export function PlayingContent({ screen }: Props) {
     return (
         <>
             <GameProgress
+                level={screen.level}
                 current={screen.current}
                 total={screen.total}
                 correct={screen.correct}

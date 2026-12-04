@@ -1,12 +1,14 @@
 import { parseWord } from './word.ts';
 import type { VocabularyWord } from './word.ts';
+import type { VocabularyLevel } from '../../types/vocabularyLevel.ts';
 
 export async function fetchRandomWord(
     baseUrl: string,
+    level: VocabularyLevel,
     signal: AbortSignal,
 ): Promise<VocabularyWord> {
     const response = await fetch(
-        `${baseUrl.replace(/\/$/, '')}/words/random`,
+        `${baseUrl.replace(/\/$/, '')}/v2/words/random?level=${level}`,
         { signal },
     );
 
