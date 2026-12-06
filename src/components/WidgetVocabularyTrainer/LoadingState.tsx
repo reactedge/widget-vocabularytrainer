@@ -1,7 +1,8 @@
 import { VOCABULARY_LEVELS, type VocabularyLevel } from '../../types/vocabularyLevel.ts';
+import { TrainerHeader } from './TrainerHeader.tsx';
 
 type Props = {
-    title: string;
+    title: string | undefined;
     description: string | undefined;
     level: VocabularyLevel;
 };
@@ -12,10 +13,7 @@ export function LoadingState({ title, description, level }: Props) {
             aria-live="polite"
             className="vocabularytrainer-card vocabularytrainer-loading"
         >
-            <header className="vocabularytrainer-loading__header">
-                <h2>{title}</h2>
-                {description && <p>{description}</p>}
-            </header>
+            <TrainerHeader title={title} description={description} className="vocabularytrainer-loading__header" />
             <p className="vocabularytrainer-loading__message">Loading {VOCABULARY_LEVELS[level]} words…</p>
         </section>
     );

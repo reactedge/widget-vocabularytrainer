@@ -6,12 +6,14 @@ import { LevelSelection } from './WidgetVocabularyTrainer/LevelSelection.tsx';
 import { LoadingState } from './WidgetVocabularyTrainer/LoadingState.tsx';
 import { PlayingContent } from './WidgetVocabularyTrainer/PlayingContent.tsx';
 import { ServiceUnavailable } from './WidgetVocabularyTrainer/ServiceUnavailable.tsx';
+import { TrainerHeader } from './WidgetVocabularyTrainer/TrainerHeader.tsx';
 
 type Props = { config: WidgetConfig };
 
 export function WidgetVocabularyTrainer({ config }: Props) {
     const { vocabularyApiBaseUrl } = useSystemState();
-    const title = config.data.title.replace(
+    const { description } = config.data;
+    const title = config.data.title?.replace(
         '%cardsPerGame%',
         String(config.game.cardsPerGame),
     );
@@ -21,14 +23,11 @@ export function WidgetVocabularyTrainer({ config }: Props) {
     });
 
     return (
-        <section aria-label={title} className="reactedge-vocabularytrainer vocabularytrainer">
+        <section aria-label={title || 'Vocabulary Trainer'} className="reactedge-vocabularytrainer vocabularytrainer">
             {screen.kind === 'loading' ? (
-                <LoadingState title={title} description={config.data.description} level={screen.level} />
+                <LoadingState title={title} description={description} level={screen.level} />
             ) : (
-                <header className="vocabularytrainer__header">
-                    <h2>{title}</h2>
-                    {config.data.description && <p>{config.data.description}</p>}
-                </header>
+                <TrainerHeader title={title} description={description} className="vocabularytrainer__header" />
             )}
             {screen.kind === 'select-level' && <LevelSelection onSelectLevel={screen.onSelectLevel} />}
             {screen.kind === 'unavailable' && (
