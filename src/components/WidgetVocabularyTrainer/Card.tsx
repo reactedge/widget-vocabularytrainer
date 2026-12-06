@@ -1,4 +1,5 @@
 import type { VocabularyWord } from '../../services/vocabulary/word.ts';
+import { CardFrame } from './CardFrame.tsx';
 
 type Props = {
     word: VocabularyWord;
@@ -8,13 +9,7 @@ type Props = {
 
 export function Card({ word, revealed, onFlip }: Props) {
     return (
-        <button
-            aria-label={revealed ? 'Hide translation' : 'Reveal translation'}
-            aria-pressed={revealed}
-            className="vocabularytrainer-card"
-            onClick={onFlip}
-            type="button"
-        >
+        <CardFrame controls={{ revealed, onFlip }}>
             <span className="vocabularytrainer-card__eyebrow">
                 {revealed ? 'French translation' : 'English word'}
             </span>
@@ -24,6 +19,6 @@ export function Card({ word, revealed, onFlip }: Props) {
             <span className="vocabularytrainer-card__hint">
                 {revealed ? 'Tap to hide' : 'Tap to reveal'}
             </span>
-        </button>
+        </CardFrame>
     );
 }
