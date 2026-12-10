@@ -7,6 +7,7 @@ export interface WidgetConfig {
     readonly game: {
         cardsPerGame: number;
         revealAfterSeconds: number | null;
+        version: string | undefined;
     };
     readonly integrations: {
         vocabularytrainerApi: { baseUrl: string };
@@ -44,7 +45,10 @@ export function resolveConfig(
 ): WidgetConfig {
     return {
         data: widget.data,
-        game: widget.game,
+        game: {
+            ...widget.game,
+            version: widget.game.version,
+        },
         integrations: runtime.integrations,
     };
 }

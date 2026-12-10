@@ -4,7 +4,7 @@ import { TrainerHeader } from './TrainerHeader.tsx';
 type Props = {
     title: string | undefined;
     description: string | undefined;
-    level: VocabularyLevel;
+    level: VocabularyLevel | null;
 };
 
 export function LoadingState({ title, description, level }: Props) {
@@ -14,7 +14,9 @@ export function LoadingState({ title, description, level }: Props) {
             className="vocabularytrainer-card vocabularytrainer-loading"
         >
             <TrainerHeader title={title} description={description} className="vocabularytrainer-loading__header" />
-            <p className="vocabularytrainer-loading__message">Loading {VOCABULARY_LEVELS[level]} words…</p>
+            <p className="vocabularytrainer-loading__message">
+                {level === null ? 'Loading words…' : `Loading ${VOCABULARY_LEVELS[level]} words…`}
+            </p>
         </section>
     );
 }
