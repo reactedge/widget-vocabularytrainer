@@ -15,6 +15,20 @@
     color: var(--vt-ink);
 }
 
-.vocabularytrainer__header { text-align: center; margin-bottom: 1.25rem; }
-.vocabularytrainer__header h2 { margin: 0; color: var(--vt-primary); font-size: 1.35rem; }
-.vocabularytrainer__header p { margin: .35rem 0 0; color: var(--vt-muted); }
+.vocabularytrainer__header {
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+
+.vocabularytrainer__header h2 {
+    margin: 0;
+    color: var(--vt-primary);
+    font-size: var(--vt-primary-header);
+    margin-bottom: var(--vt-primary-margin);
+    font-weight: inherit;
+}
+
+.vocabularytrainer__header p {
+    margin: .35rem 0 0;
+    color: var(--vt-muted);
+}

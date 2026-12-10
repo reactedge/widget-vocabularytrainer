@@ -6,6 +6,9 @@
     "intentApi": {
       "baseUrl": "http://localhost:8000"
     },
+    "cloudflare": {
+      "siteKey": "0x4AAAAAACIE8OqQC3iwDaZh"
+    },
     "vocabularytrainerApi": {
       "baseUrl": "http://localhost:8000"
     }
