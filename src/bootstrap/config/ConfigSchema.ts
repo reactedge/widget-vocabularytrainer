@@ -8,6 +8,7 @@ export const WidgetConfigSchema = z.object({
     game: z.object({
         cardsPerGame: z.number().int().positive(),
         revealAfterSeconds: z.number().int().positive().nullable(),
+        version: z.string().regex(/^v\d+$/).optional(),
     }),
     integration: z.object({
         requires: z.array(z.literal('vocabularytrainerApi')),

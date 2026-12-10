@@ -15,15 +15,15 @@ export function useVocabularyTrainerController({
     game,
 }: Props): VocabularyTrainerScreen {
     const [level, setLevel] = useState<VocabularyLevel | null>(null);
-    const wordsQuery = useVocabularyWords(apiBaseUrl, level);
+    const wordsQuery = useVocabularyWords(apiBaseUrl, level, game.version);
     const session = useVocabularyGameSession(
         game.cardsPerGame,
         game.revealAfterSeconds,
-        level !== null && wordsQuery.state.kind === 'ready',
+        (level !== null || game.version !== undefined) && wordsQuery.state.kind === 'ready',
         wordsQuery.loadNext,
     );
 
-    if (level === null) {
+    if (level === null && game.version === undefined) {
         return {
             kind: 'select-level',
             onSelectLevel: (selectedLevel) => {
@@ -44,7 +44,10 @@ export function useVocabularyTrainerController({
             level,
             correct: session.session.correct,
             total: game.cardsPerGame,
-            onRestart: () => setLevel(null),
+            onRestart: () => {
+                session.start();
+                setLevel(null);
+            },
         };
     }
 

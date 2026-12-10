@@ -4,13 +4,14 @@ import type { VocabularyLevel } from '../../types/vocabularyLevel.ts';
 
 export async function fetchRandomWord(
     baseUrl: string,
-    level: VocabularyLevel,
+    level: VocabularyLevel | null,
+    version: string | undefined,
     signal: AbortSignal,
 ): Promise<VocabularyWord> {
-    const response = await fetch(
-        `${baseUrl.replace(/\/$/, '')}/v2/words/random?level=${level}`,
-        { signal },
-    );
+    const path = version === undefined
+        ? `/word-route-multi-levels?level=${level}`
+        : `/word-route-per-level?version=${encodeURIComponent(version)}`;
+    const response = await fetch(`${baseUrl.replace(/\/$/, '')}${path}`, { signal });
 
     if (!response.ok) {
         throw new Error(`Vocabulary service returned HTTP ${response.status}.`);

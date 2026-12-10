@@ -2,7 +2,7 @@ import { VOCABULARY_LEVELS, type VocabularyLevel } from '../../types/vocabularyL
 
 type Props = {
     correct: number;
-    level: VocabularyLevel;
+    level: VocabularyLevel | null;
     total: number;
     onRestart: () => void;
 };
@@ -14,7 +14,7 @@ export function GameSummary({ correct, level, total, onRestart }: Props) {
             aria-live="polite"
             className="vocabularytrainer-summary"
         >
-            <h3>{VOCABULARY_LEVELS[level]} achievement</h3>
+            <h3>{level === null ? 'Vocabulary' : VOCABULARY_LEVELS[level]} achievement</h3>
             <p className="vocabularytrainer-summary__score">
                 {correct} / {total}
             </p>

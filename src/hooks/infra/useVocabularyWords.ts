@@ -8,17 +8,21 @@ export type VocabularyWordsState =
     | { readonly kind: 'unavailable' }
     | { readonly kind: 'ready'; readonly word: VocabularyWord };
 
-export function useVocabularyWords(apiBaseUrl: string, level: VocabularyLevel | null) {
+export function useVocabularyWords(
+    apiBaseUrl: string,
+    level: VocabularyLevel | null,
+    version: string | undefined,
+) {
     const [requestId, setRequestId] = useState(0);
     const [attempt, setAttempt] = useState(0);
     const [state, setState] = useState<VocabularyWordsState>({ kind: 'loading' });
 
     useEffect(() => {
-        if (level === null) return;
+        if (level === null && version === undefined) return;
 
         const controller = new AbortController();
         setState({ kind: 'loading' });
-        fetchRandomWord(apiBaseUrl, level, controller.signal)
+        fetchRandomWord(apiBaseUrl, level, version, controller.signal)
             .then((word) => {
                 if (!controller.signal.aborted) setState({ kind: 'ready', word });
             })
@@ -26,7 +30,7 @@ export function useVocabularyWords(apiBaseUrl: string, level: VocabularyLevel | 
                 if (!controller.signal.aborted) setState({ kind: 'unavailable' });
             });
         return () => controller.abort();
-    }, [apiBaseUrl, attempt, level, requestId]);
+    }, [apiBaseUrl, attempt, level, requestId, version]);
 
     const loadNext = useCallback(() => {
         setState({ kind: 'loading' });
