@@ -1,0 +1,26 @@
+# @reactedge/vocabularytrainer
+
+Install with `pnpm add -E @reactedge/vocabularytrainer` in a React 19 Next.js app using
+the ReactEdge adapter. The app supplies React and React DOM. The adapter
+calls the named `Widget` export. Keep the store manifest and runtime settings
+outside the package.
+
+Styles are embedded in the shadow root. This client entry requires the
+`vocabularytrainerApi.baseUrl` runtime integration. Keep the existing level-specific store manifests.
+
+For an existing store with a direct index.js entry, run this ESM preparation
+step from the frontend before Next.js starts. Use a staging store first.
+
+```js
+import { copyFile, mkdir } from "node:fs/promises";
+import { createRequire } from "node:module";
+const resolve = createRequire(import.meta.url).resolve;
+const store = process.env.STORE_NAME;
+if (!store || !/^[a-zA-Z0-9_-]+$/.test(store)) throw new Error("Set STORE_NAME");
+const dir = `../reactedge/${store}/release/source/vocabularytrainer`;
+await mkdir(dir, { recursive: true });
+await copyFile(resolve("@reactedge/vocabularytrainer"), dir + "/index.js");
+```
+
+From `widgets/vocabularytrainer` in the platform checkout, run `npm run test:package`
+and `npm pack ./dist/npm` to build a local tarball.
