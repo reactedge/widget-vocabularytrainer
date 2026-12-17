@@ -1,5 +1,16 @@
 # @reactedge/vocabularytrainer
 
+Install with `npm install @reactedge/vocabularytrainer`. The host supplies React and React DOM.
+
+```tsx
+import { WidgetComponent } from "@reactedge/vocabularytrainer/ssr";
+```
+
+Pass the level and matching links or practice example. See the exported declarations for the exact props.
+Use the package component for initial HTML and retain the existing client handoff.
+
+## Existing adapter installations
+
 Install with `pnpm add -E @reactedge/vocabularytrainer` in a React 19 Next.js app using
 the ReactEdge adapter. The app supplies React and React DOM. The adapter
 calls the named `Widget` export. Keep the store manifest and runtime settings
