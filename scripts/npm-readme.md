@@ -28,3 +28,7 @@ and `npm pack ./dist/npm` to build a local tarball.
 ## Server rendering
 
 Import `WidgetComponent` from `@reactedge/vocabularytrainer/ssr` for initial HTML. See `ssr.d.ts` for props. This entry does not mount a React root or load external services. Supply level links or a practice example from the host application.
+
+## Typed imports
+
+Use the named `Widget` export from `@reactedge/vocabularytrainer` for mounting and `WidgetComponent` from `@reactedge/vocabularytrainer/ssr` for the preview. Both entries include TypeScript declarations. Build from the platform checkout with the shared npm package preset.
