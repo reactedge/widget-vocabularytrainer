@@ -24,3 +24,7 @@ await copyFile(resolve("@reactedge/vocabularytrainer"), dir + "/index.js");
 
 From `widgets/vocabularytrainer` in the platform checkout, run `npm run test:package`
 and `npm pack ./dist/npm` to build a local tarball.
+
+## Server rendering
+
+Import `WidgetComponent` from `@reactedge/vocabularytrainer/ssr` for initial HTML. See `ssr.d.ts` for props. This entry does not mount a React root or load external services. Supply level links or a practice example from the host application.
