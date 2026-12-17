@@ -12,3 +12,11 @@ const props = {level:"beginner",game:{cardsPerGame:5,revealAfterSeconds:8},examp
 const html = renderToStaticMarkup(createElement(Preview, props));
 assert.match(html, /pain/);
 assert.ok(html.includes(`reactedge-${id}`));
+
+const challenge = renderToStaticMarkup(createElement(Preview, {
+  level: "random",
+  data: { title: "Daily challenge", description: "Practise French" },
+  levels: [{ label: "Beginner", href: "/lessons#beginner" }],
+}));
+assert.match(challenge, /Daily challenge/);
+assert.ok(challenge.includes('href="/lessons#beginner"'));

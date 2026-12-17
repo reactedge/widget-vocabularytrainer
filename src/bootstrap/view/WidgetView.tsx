@@ -1,4 +1,4 @@
-import { WIDGET_ID } from "../config/widgetId.ts";
+import { WIDGET_ID } from "../config/Config.ts";
 import { parseConfig } from '../config/ConfigSchema.ts';
 import { LoadingCard } from '../../components/WidgetVocabularyTrainer/LoadingCard.tsx';
 

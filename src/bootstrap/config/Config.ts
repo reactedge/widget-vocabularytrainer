@@ -14,7 +14,7 @@ export interface WidgetConfig {
     };
 }
 
-export { WIDGET_ID } from "./widgetId.ts";
+export const WIDGET_ID = 'vocabularytrainer';
 
 export function readWidgetConfig(
     contract: unknown,

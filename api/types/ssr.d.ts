@@ -1,9 +1,13 @@
 import type { ReactElement } from "react";
 
-type Example = { label: string; english: string; french: string };
-type PreviewProps =
-  | { level: "random"; data: { title: string; description: string }; levels: { label: string; href: string }[] }
-  | { level: "beginner" | "intermediate" | "advanced"; game: { cardsPerGame: number; revealAfterSeconds: number }; example: Example };
+export type PracticeLevel = "beginner" | "intermediate" | "advanced";
+export type LevelLink = { label: string; href: string };
+export type ChallengeCopy = { title: string; description: string };
+export type PracticeGame = { cardsPerGame: number; revealAfterSeconds: number };
+export type PracticeExample = { label: string; english: string; french: string };
 
-export type PreviewPropsForWidget = PreviewProps;
+export type PreviewPropsForWidget =
+  | { level: "random"; data: ChallengeCopy; levels: LevelLink[] }
+  | { level: PracticeLevel; game: PracticeGame; example: PracticeExample };
+
 export declare function WidgetComponent(props: PreviewPropsForWidget): ReactElement;

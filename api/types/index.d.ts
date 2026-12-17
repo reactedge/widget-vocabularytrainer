@@ -2,7 +2,7 @@ export interface WidgetOptions {
   container: HTMLElement;
   contract: unknown;
   bootstrap?: unknown;
-  runtime: { integrations: { vocabularytrainerApi: { baseUrl: string } } };
+  runtime: unknown;
 }
 
 export declare function Widget(options: WidgetOptions): void;
