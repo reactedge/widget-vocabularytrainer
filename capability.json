@@ -1,7 +1,10 @@
 {
   "id": "vocabularytrainer",
   "widget": "vocabularytrainer",
-  "description": "",
+  "description": "Lets visitors practise vocabulary and review their score.",
+  "useCases": [
+    "Vocabulary practice keeps the pinned version through retries, scoring and replay without level selection"
+  ],
   "signals": {
     "consumes": [],
     "emits": []

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('uses the pinned vocabulary version without showing level selection', async ({ page }) => {
+test("Vocabulary practice keeps the pinned version through retries, scoring and replay without level selection", async ({ page }) => {
     await page.route('**/default.json', async (route) => {
         const response = await route.fetch();
         const contract = await response.json();
