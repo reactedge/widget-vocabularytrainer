@@ -1,9 +1,24 @@
 {
   "id": "vocabularytrainer",
   "widget": "vocabularytrainer",
-  "description": "Lets visitors practise vocabulary and review their score.",
+  "description": "Help visitors practise French vocabulary through interactive flashcards with selectable difficulty levels, configurable timers and self-assessment.",
   "useCases": [
-    "Vocabulary practice keeps the pinned version through retries, scoring and replay without level selection"
+    "Display the game title and introduction when provided in the contract.",
+    "Allow integrators to configure the number of vocabulary cards per game.",
+    "Allow visitors to choose their difficulty level when no vocabulary version is specified in the contract.",
+    "Start the game directly using the vocabulary version defined in the contract when provided.",
+    "Retrieve vocabulary cards from the configured vocabulary service.",
+    "Display the English word on the front of each card.",
+    "Allow visitors to reveal and hide the French translation by selecting the card.",
+    "Automatically reveal the translation after the number of seconds defined in the contract.",
+    "Allow visitors to practise without automatic translation reveal when the timer is disabled.",
+    "Display the remaining time before the translation is revealed when the timer is enabled.",
+    "Allow visitors to indicate whether they knew the word after revealing its translation.",
+    "Advance to the next vocabulary card after each self-assessment.",
+    "Display the current card number, total number of cards and running score.",
+    "Display the final score when all configured cards have been completed.",
+    "Allow visitors to start a new game with their score and progress reset.",
+    "Inform visitors when the vocabulary service is unavailable and allow them to retry."
   ],
   "signals": {
     "consumes": [],
